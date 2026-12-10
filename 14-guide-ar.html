@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>دليل Whats360 لتنبيهات طلبات J2Commerce</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font-family:'Noto Sans Arabic','DejaVu Sans',sans-serif;font-size:10.5pt;line-height:1.8;margin:0;color:#111;direction:rtl;text-align:right}
+p{text-align:right;direction:rtl;margin:4px 0}
+h1{font-size:19pt;border-bottom:3px solid #6b2fb5;padding-bottom:6px;margin-bottom:6px}
+h2{font-size:14.5pt;color:#4a1f80;margin-top:18px;margin-bottom:6px}
+h2 .n{display:inline-block;margin-left:8px}
+h3{font-size:12pt;color:#333;margin-bottom:4px}
+p.v{text-align:center;margin:2px 0;line-height:1.6}
+p.v span{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#f3f0f8;padding:1px 6px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;font-size:9.5pt}
+code{background:#f3f0f8;padding:1px 5px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;direction:ltr;display:inline-block;unicode-bidi:isolate;font-size:9.5pt}
+pre{background:#f7f5fb;border:1px solid #e2dcf0;border-radius:4px;padding:8px 10px;font-family:'DejaVu Sans Mono',monospace;font-size:8.5pt;direction:ltr;text-align:left;white-space:pre-wrap;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:9.5pt}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:right;vertical-align:top;line-height:1.65}
+th{background:#efe9f8}
+ul,ol{margin:4px 18px 4px 0;padding:0}
+li{margin:2px 0}
+.note{background:#fbf6e6;border-right:4px solid #d4a017;padding:8px 10px;margin:8px 0}
+table thead{display:table-header-group}
+tr{page-break-inside:avoid}
+h2,h3{page-break-after:avoid}
+table th:first-child,table td:first-child{width:20%}
+table td,table th{unicode-bidi:plaintext}
+</style></head><body>
+
+<h1>دليل Whats360 لتنبيهات طلبات J2Commerce</h1>
+<p>الإصدار 1.0.1. حزمة لجوملا ترسل رسالة واتساب لصاحب المتجر أو للفريق عند كل لحظة في الطلب داخل J2Commerce، وتسجّل كل محاولة على شاشة اللوج.</p>
+
+<h2><span class="n">١.</span> المتطلبات</h2>
+<table>
+<thead><tr><th>البند</th><th>المطلوب</th></tr></thead>
+<tr><td>جوملا</td><td>الإصدار 6، واتجرّب على 6.2.2</td></tr>
+<tr><td>J2Commerce</td><td>الإصدار 6، واتجرّب على 6.7.0</td></tr>
+<tr><td>PHP</td><td>8.1 أو أحدث، واتجرّب على 8.4.28</td></tr>
+<tr><td>حساب Whats360</td><td>توكن الحساب وجهاز (Direct API)، أو عنوان Incoming webhook (وضع HookURL)</td></tr>
+<tr><td>السيرفر</td><td>لازم يكون مسموح بالاتصالات الصادرة على HTTPS. وفي وضع HookURL العنوان لازم يبدأ بـ https</td></tr>
+</table>
+
+<h2><span class="n">٢.</span> إيه اللي بتركّبه الحزمة</h2>
+<p>ملف واحد، <code>pkg_whats360_j2c_alerts-1.0.1.zip</code>، بيركّب ثلاث إضافات:</p>
+<table>
+<thead><tr><th>الإضافة</th><th>المجموعة / النوع</th><th>وظيفتها</th></tr></thead>
+<tr><td>Whats360 Order Alerts - system</td><td>بلجن، مجموعة <code>system</code></td><td>بتحفظ الإعدادات، وتبني الرسالة، وترسلها، وتكتب اللوج</td></tr>
+<tr><td>Whats360 Order Alerts - bridge</td><td>بلجن، مجموعة <code>j2commerce</code></td><td>بتسمع أحداث الطلب من J2Commerce وتمررها لبلجن النظام</td></tr>
+<tr><td>Whats360 Order Alerts</td><td>مكوّن <code>com_whats360j2c</code></td><td>شاشة اللوج للقراءة فقط تحت «المكوّنات»</td></tr>
+</table>
+<div class="note">بلجن الجسر لازم يفضل مُمكَّن. لو اتقفل، المتجر شغال عادي بس مفيش حاجة بتتبعت ومفيش صف بيتكتب.</div>
+
+<h2><span class="n">٣.</span> التركيب</h2>
+<ol>
+<li>من لوحة جوملا افتح <b>النظام ← تثبيت ← الإضافات</b> (أو <b>النظام ← تثبيت ← رفع ملف حزمة</b>).</li>
+<li>ارفع الملف <code>pkg_whats360_j2c_alerts-1.0.1.zip</code>. جوملا بتركّب الإضافات الثلاثة في خطوة واحدة.</li>
+<li>افتح <b>النظام ← الإدارة ← الإضافات</b>، ابحث عن «Whats360»، وافتح <b>Whats360 Order Alerts</b>.</li>
+<li>املأ الإعدادات (القسم ٧)، اضغط <b>Send a test and show the answer</b> (القسم ١٣)، وبعدها شغّل اللحظات اللي عايزها.</li>
+</ol>
+
+<h2><span class="n">٤.</span> التحديث</h2>
+<p>الحزمة فيها خلاصة تحديث، فجوملا بتعرض الإصدارات الجديدة لوحدها:</p>
+<ol>
+<li>عنوان الخلاصة <code>https://whats360-api.github.io/whats360-j2commerce-plugin/updates.xml</code> وبتتسجّل وقت التركيب. مش محتاج تكتبها بإيدك.</li>
+<li>لما ينزل إصدار جديد، <b>النظام ← التحديث ← الإضافات</b> بتعرضه. اختاره واضغط <b>تحديث</b>.</li>
+<li>وللتحديث اليدوي، ركّب الحزمة الأحدث فوق القديمة من <b>النظام ← تثبيت ← الإضافات</b>. الإعدادات والقوالب وصفوف اللوج بتفضل زي ما هي.</li>
+</ol>
+<div class="note">الخلاصة بتعرض الحزمة لجوملا 6 بس. على جوملا 5 التحديث مش بيظهر، وده مقصود: البناء ده لجوملا 6.</div>
+
+<h2><span class="n">٥.</span> التوكن والجهاز</h2>
+<p>في وضع Direct API الموقع محتاج قيمتين من حساب Whats360 بتاعك:</p>
+<table>
+<thead><tr><th>الإعداد</th><th>منين بيجي</th></tr></thead>
+<tr><td>API token</td><td>توكن الحساب، من صفحة المطوّرين في حساب Whats360 (<code>https://whats360.live/user/developers</code>). نص طويل، انسخه كله.</td></tr>
+<tr><td>Device</td><td>مُعرّف جهاز الواتساب (instance) المربوط بحسابك، زي ما هو مذكور في قائمة الأجهزة عندك. هو نفس القيمة اللي الخدمة بتسميها <code>instance_id</code>.</td></tr>
+<tr><td>Recipients</td><td>الرقم أو الأرقام اللي بتستقبل التنبيهات، بالصيغة الدولية من غير علامة + ومن غير صفر في الأول، مثال <code>201030741766</code>. الأرقام المتعددة بتتفصل بفاصلة.</td></tr>
+</table>
+<div class="note">التوكن بيتخزن مع إعدادات البلجن وعمره ما بيتكتب في اللوج ولا في أي صفحة ولا في أي رسالة. في الإعدادات بيظهر كخانة باسورد: سيبها فاضية لو عايز تسيب المحفوظ، أو امسحه بالزر اللي جنبها.</div>
+
+<h2><span class="n">٦.</span> طريقتين للإرسال: Direct API و HookURL</h2>
+<p>الإعداد <b>How messages leave this site</b> بيختار واحدة من طريقتين. الاتنين بيكتبوا نفس صفوف اللوج، فلو غيّرت بعدين مش هتخسر السجل.</p>
+<table>
+<thead><tr><th></th><th>Direct API</th><th>HookURL</th></tr></thead>
+<tr><td>محتاجة إيه</td><td>توكن + جهاز</td><td>عنوان Incoming webhook عملته في حساب Whats360، واختياري السر بتاعه</td></tr>
+<tr><td>الموقع بيحفظ إيه</td><td>توكن الحساب</td><td>عنوان الويب هوك وسره بس. لا توكن ولا جهاز</td></tr>
+<tr><td>بيتبعت إيه</td><td><code>GET /send-text</code> بـ <code>instance_id</code> و<code>jid</code> (المستلم، بشكل <code>201030741766@s.whatsapp.net</code>) و<code>msg</code></td><td><code>POST</code> بجسم JSON <code>{"phone":"+201030741766","message":"...","name":"..."}</code>، ومعه هيدر <code>X-Hook-Secret</code> لو في سر مضبوط</td></tr>
+<tr><td>اللوج بيسجّل إيه</td><td>كود HTTP، ورسالة الخدمة <code>message</code> عند النجاح أو نص <code>error</code> عند الفشل</td><td>كود HTTP، ورد المستقبِل زي ما جه، مختصر لـ 300 حرف، ومنزوع منه كل سر</td></tr>
+<tr><td>إمتى تختارها</td><td>الافتراضي. مش محتاج تعمل حاجة في الحساب غير التوكن والجهاز</td><td>لما تكون عايز الموقع ما يحفظش توكن، أو عندك مستقبِل خاص بيك بتمرر عليه الرسائل</td></tr>
+</table>
+<p>في الطريقتين الرقم بيتحوّل لـ JID للـ API، ولـ <code>+</code> مع الأرقام للويب هوك. والرقم اللي مش شكله رقم دولي مش بيتبعت: الصف بيتكتب <b>skipped</b> والسبب «الرقم غير صالح».</p>
+
+<h3>٦.١ رد الـ Direct API</h3>
+<p>الخدمة بترد بغلاف. الإرسال بيتحسب <b>sent</b> بس لما الرد فيه <code>success: true</code>:</p>
+<pre>{"success": true, "message": "...", "response": {...}}   -> row status: sent
+{"success": false, "error": "..."}                        -> row status: failed</pre>
+<p>ولو الخدمة مبعتهاش نص من عندها، البلجن بيكتب معنى كود HTTP (unauthorised، not found، service error، وهكذا). وخطأ الشبكة بيتكتب <b>failed</b> مع نص الخطأ وكود HTTP صفر.</p>
+
+<h3>٦.٢ رد الـ HookURL، وإمتى الـ 200 يتحسب نجاح</h3>
+<p>رد المستقبِل بيتقرأ بالترتيب ده:</p>
+<ol>
+<li><b>أي كود بره 200-299 فشل</b>، مهما كان الجسم. الصف يبقى <b>failed</b> وأول 300 حرف من الرد بتتحفظ.</li>
+<li>جوه 200-299 البلجن بيدوّر على حالة في <code>status</code> أو <code>state</code> أو <code>result</code>. القيم دي معناها نجاح: <code>success</code>، <code>ok</code>، <code>accepted</code>، <code>sent</code>، <code>queued</code>، <code>processed</code>، <code>received</code>، <code>1</code>، <code>true</code>. والقيم دي معناها فشل: <code>error</code>، <code>failed</code>، <code>failure</code>، <code>rejected</code>، <code>invalid</code>، <code>unauthorised</code>، <code>unauthorized</code>، <code>denied</code>، <code>0</code>، <code>false</code>.</li>
+<li>و200 فيه كائن <code>extracted</code> وفيه واحد على الأقل من <code>message_field</code> أو <code>phone_field</code> أو <code>name_field</code> بيتحسب نجاح كمان: ده شكل رد الـ Incoming webhook بتاع الخدمة بعد ما يسحب الحقول المربوطة من الطلب.</li>
+<li>وأي حاجة تانية جوه 200-299 مش بتتخمّن في أي اتجاه. الصف يبقى <b>failed</b> بنص «البلجن مش قادر يحدد إذا كانت الرسالة اتبعتت»، ومعاه الحالة لو موجودة، والرد الخام، عشان تشوف بالظبط مستقبِلك رد بإيه.</li>
+</ol>
+<pre>{"status":"success","message":"queued"}                            -> sent
+{"status":"failed","message":"no such device"}                     -> failed
+{"extracted":{"phone_field":"+201030741766","message_field":"..."}} -> sent
+{"ok":true}                                                        -> sent
+{"anything":"else"}                                                -> failed, "cannot tell"</pre>
+<div class="note">المستقبِل اللي بيرد 200 بجسم فاضي، أو بكلمة «OK» بس، أو بصفحة HTML، بيتسجل failed بسبب «مش قادر يحدد». وده مقصود: اللوج عمره ما يقول إن رسالة خرجت والرد مقالش كده. والرد الخام جنب الصف، فتصلّح المستقبِل وتجرّب تاني.</div>
+
+<h2><span class="n">٧.</span> إعدادات تبويب Plugin</h2>
+<table>
+<thead><tr><th>الإعداد</th><th>معناه</th></tr></thead>
+<tr><td>How messages leave this site</td><td>Direct API أو HookURL (القسم ٦)</td></tr>
+<tr><td>Service address (متقدّم)</td><td>سيبه زي ما هو. موجود لسيرفر تجربة</td></tr>
+<tr><td>API token / Device</td><td>لوضع Direct API بس (القسم ٥)</td></tr>
+<tr><td>HookURL / HookURL secret</td><td>لوضع HookURL بس. السر بيتبعت في هيدر <code>X-Hook-Secret</code>. والعنوان لازم يبدأ بـ <code>https://</code></td></tr>
+<tr><td>Recipients</td><td>مين بيستقبل التنبيهات، بالصيغة الدولية. والاختبار بيروح لأول رقم</td></tr>
+<tr><td>ستة مفاتيح</td><td>مفتاح لكل لحظة. كلهم مقفولين ما عدا <b>Send when an order is created</b></td></tr>
+<tr><td>Message</td><td>الرسالة الاحتياطية اللي بتُستخدم لما مفيش قالب للغة (القسم ٩)</td></tr>
+<tr><td>Last attempt</td><td>آخر إرسال أو تخطٍّ، مقروء من اللوج، ومعروض على شاشة الإعدادات</td></tr>
+<tr><td>Send a test</td><td>بيبعت رسالة واحدة بالطريقة المختارة (القسم ١٣)</td></tr>
+</table>
+
+<h2><span class="n">٨.</span> الست لحظات، والحالة غير المعروفة، و skipped</h2>
+<table>
+<thead><tr><th>اللحظة</th><th>إمتى بتشتغل</th></tr></thead>
+<tr><td>Order created</td><td>لما الطلب يتعمل في الدفع. J2Commerce بيرفع الحدث ده مرتين، مرة من غير اسم الفاتورة ومرة بيه؛ الرسالة بتتبعت من التانية عشان اسم العميل يكون فيها</td></tr>
+<tr><td>Order confirmed</td><td>لما الطلب يروح لحالة نوعها <i>approved</i> أو <i>complete</i></td></tr>
+<tr><td>Order shipped</td><td>نوع الحالة <i>shipped</i></td></tr>
+<tr><td>Order delivered</td><td>نوع الحالة <i>delivered</i></td></tr>
+<tr><td>Order cancelled</td><td>نوع الحالة <i>cancelled</i>، أو حالة عملها التاجر واسمها فيه «Cancel»</td></tr>
+<tr><td>Order refunded</td><td>حالة عملها التاجر واسمها فيه «Refund». J2Commerce مفيهوش نوع refunded، فاللحظة دي محتاجة الحالة تكون موجودة</td></tr>
+</table>
+<p>والحالة اللي مش من الست مش بتسكت: البلجن بيكتب صف <b>skipped</b> واحد فيه رقم الطلب والحالة (اسمها، أو رقمها لو ملهاش اسم)، عشان التاجر اللي نقل الطلب لحالة عملها بنفسه يشوف إن الحدث وصل. ومش بيتبعت عنها حاجة.</p>
+<p>وبيتكتب صف <b>skipped</b> كمان، مع السبب، في الحالات دي:</p>
+<ul>
+<li>الطريقة مش مضبوطة: التوكن أو الجهاز أو الـ HookURL فاضي؛</li>
+<li>مفيش رقم مستلم مضبوط؛</li>
+<li>الرقم مش رقم دولي صالح؛</li>
+<li>الرسالة بعد التعبئة فاضية؛</li>
+<li>الطلب لسه من غير اسم عميل؛</li>
+<li>نفس الطلب ونفس اللحظة ونفس الرقم استلموا رسالة قبل كده (القسم ٨.١).</li>
+</ul>
+<p>ولو مفتاح اللحظة مقفول، مفيش أي صف بيتكتب: البلجن ما اتطلبش منه يبعت.</p>
+
+<h3>٨.١ إمتى بيتكتب صف واحد لكل حالة لكل طلب</h3>
+<p>لطلب واحد ولحظة واحدة ومستلم واحد، البلجن بيكتب أول صف وبعدها بيرفض يبعت تاني. فحص التكرار بيعتبر الصف «واصل» لو حالته <b>sent</b>، أو <b>failed</b> بكود HTTP بين 200 و299 — ودي حالة الـ HookURL اللي الرسالة ممكن تكون خرجت فيها فعلاً. يعني:</p>
+<table>
+<thead><tr><th>أول صف</th><th>المحاولة التانية لنفس الطلب واللحظة والرقم</th></tr></thead>
+<tr><td>sent</td><td>skipped: already received a message</td></tr>
+<tr><td>failed بكود 200-299 (HookURL، «مش قادر يحدد»)</td><td>skipped: already received a message</td></tr>
+<tr><td>failed بكود 4xx/5xx، أو خطأ شبكة (كود صفر)</td><td>بيتبعت تاني: المحاولة السابقة ثبت إنها ما وصلتش</td></tr>
+<tr><td>skipped</td><td>بيتجرّب تاني: مفيش حاجة وصلت</td></tr>
+</table>
+<p>J2Commerce ممكن يرفع أكتر من حدث للحظة واحدة — عمل الطلب بيسجّل أول صف حالة كمان، وتغيير الحالة من الإدارة بيفعّل حدث التنبيه كمان. الجسر بيفتكر اللي رفعه في نفس الطلب، وفحص الصفوف فوق بيغطي الباقي، فتغيير حالة واحد عمره ما بيبعت مرتين.</p>
+
+<h2><span class="n">٩.</span> القوالب واللغات</h2>
+<p>في تبويب <b>Templates</b> بتكتب رسالة لكل لحظة لكل لغة. والبلجن بيختار النص بالترتيب ده:</p>
+<ol>
+<li>الخانة بتاعة لغة الطلب، مثلاً <code>ar-EG</code>؛</li>
+<li>نفس اللغة من غير المنطقة، مثلاً <code>ar</code>؛</li>
+<li>أول خانة مش فاضية؛</li>
+<li>الرسالة الواحدة <b>Message</b> في تبويب Plugin.</li>
+</ol>
+<p>يعني خانة فاضية عمرها ما تبعت رسالة فاضية. وخانة <b>Languages</b> في نفس التبويب بتحدد اللغات اللي عايز خانات ليها، مثلاً <code>ar-EG,en-GB</code>.</p>
+
+<h2><span class="n">١٠.</span> المتغيّرات التسعة</h2>
+<p>التسعة دول بيشتغلوا في كل خانة رسالة. اكتبهم بالظبط زي ما هما: أقواس وحروف صغيرة.</p>
+<table>
+<thead><tr><th>المتغيّر</th><th>بيحط إيه في الرسالة</th><th>مثال</th></tr></thead>
+<tr><td><code>{customer_name}</code></td><td>اسم العميل على الطلب</td><td>Mona Adel</td></tr>
+<tr><td><code>{order_number}</code></td><td>رقم الطلب اللي المتجر بيعرضه</td><td>1042</td></tr>
+<tr><td><code>{order_total}</code></td><td>إجمالي الطلب بمنزلتين عشريتين وكود العملة</td><td>1250.00 EGP</td></tr>
+<tr><td><code>{store_name}</code></td><td>اسم الموقع من الإعدادات العامة في جوملا</td><td>My Shop</td></tr>
+<tr><td><code>{order_date}</code></td><td>تاريخ الطلب، من غير اسم اليوم</td><td>10 December 2026</td></tr>
+<tr><td><code>{order_url}</code></td><td>رابط مطلق للطلب، ومعه التوكن، بيفتح من غير تسجيل دخول</td><td>https://shop.example.com/...order...token=...</td></tr>
+<tr><td><code>{items_count}</code></td><td>عدد الأصناف في الطلب</td><td>3</td></tr>
+<tr><td><code>{payment_method}</code></td><td>طريقة الدفع المستخدمة في الطلب</td><td>Cash on delivery</td></tr>
+<tr><td><code>{order_status}</code></td><td>حالة الطلب زي ما المتجر بيعرضها</td><td>Shipped</td></tr>
+</table>
+<p>المتغيّر اللي ملهوش قيمة مش بيسيب فراغ: لما القيمة فاضية، العنوان اللي قبله بيتشال معاه، فالعميل عمره ما يقرأ «الإجمالي: .» والمتغيّر اللي البلجن ما يعرفوش بيتشال من النص. وفيه تلات أسماء قديمة من أول بناء لسه شغالة: <code>{site_name}</code> و<code>{order_currency}</code> و<code>{customer_phone}</code>.</p>
+
+<h2><span class="n">١١.</span> زر الـ AI</h2>
+<p>من تبويب <b>AI</b> تقدر تشغّل <b>AI drafts</b>. وبعدها بيظهر زر <b>Write a draft</b> تحت خانة الرسالة:</p>
+<ul>
+<li>بيكتب مسودة بـ Google Gemini، من موقف الطلب والنبرة واللغة اللي تختارها، بمفتاح Gemini بتاعك انت من Google AI Studio.</li>
+<li>بيحط النص في خانة الرسالة ويقف عند كده. <b>عمره ما يبعت رسالة وعمره ما يحفظ الفورم.</b> انت تقرأ المسودة وتعدّلها وتحفظ بنفسك.</li>
+<li><b>Put back the text I had before</b> بيرجّع الخانة للنص اللي كان فيها قبل المسودة.</li>
+<li>المفتاح بيتخزن مع إعدادات البلجن، وما بيظهرش تاني بعد الحفظ، وبيتبعت لجوجل بس، وبس لما تضغط الزر. سيب الخانة فاضية عشان تسيب المفتاح المحفوظ.</li>
+<li><b>Longest message</b> بيحدد أقصى طول للمسودة بين 40 و2000 حرف؛ والمسودة الأطول بتتقص عند آخر كلمة كاملة.</li>
+</ul>
+
+<h2><span class="n">١٢.</span> اللوج</h2>
+<p><b>المكوّنات ← Whats360 Order Alerts</b> بتعرض كل محاولة الأحدث الأول: اللحظة، والطلب، والمستلم، والحالة، وكود HTTP، ونص الرسالة، وسبب التخطي، ورد الخدمة الخام منزوع منه كل سر. والشاشة بتفتح للسوبر يوزر بس، وللقراءة فقط: مفيش صف يتعدّل أو يتمسح منها.</p>
+<table>
+<thead><tr><th>الحالة</th><th>معناها</th></tr></thead>
+<tr><td>sent</td><td>الخدمة (أو مستقبِلك) قبلت الرسالة وقالت كده</td></tr>
+<tr><td>failed</td><td>اتجرّب الإرسال وما نجحش. كود HTTP والرد جنبه</td></tr>
+<tr><td>skipped</td><td>مفيش حاجة اتبعتت، والسبب مكتوب في الصف: إعداد ناقص، أو رقم غلط، أو رسالة فاضية، أو لسه مفيش اسم عميل، أو تكرار، أو حالة مش من الست لحظات</td></tr>
+</table>
+<div class="note">جدول اللوج بيتعمل وقت التركيب وبيتشال وقت إزالة التركيب. يعني إزالة الحزمة بتمسح السجل؛ صدّر اللي محتاجه الأول.</div>
+
+<h2><span class="n">١٣.</span> إرسال تجربة</h2>
+<ol>
+<li>املأ إعدادات الطريقة ورقم مستلم واحد على الأقل، واحفظ.</li>
+<li>اضغط <b>Send a test and show the answer</b>.</li>
+<li>رسالة حقيقية واحدة بتروح <b>لأول</b> رقم مستلم بالطريقة المختارة. في وضع Direct API نصها «Test from Whats360 Order Alerts. If you can read this on WhatsApp, your setup works.» وفي وضع HookURL نفس النص بيروح لمستقبِلك.</li>
+<li>الرد بيظهر على الشاشة زي ما جه، والمحاولة بتتكتب في اللوج بنفس المسار اللي بتمشي فيه رسائل الطلبات.</li>
+</ol>
+<p>الاختبار مش بيحفظ حاجة، ومش بيلمس أي طلب. وفي وضع HookURL الاختبار بيرفض العنوان المحلي أو الخاص أو المحجوز: العنوان العام بـ https بس هو اللي يتجرّب.</p>
+
+<h2><span class="n">١٤.</span> مشاكل شائعة</h2>
+<table>
+<thead><tr><th>اللي بتشوفه</th><th>معناه، والخطوة</th></tr></thead>
+<tr><td>Invalid token (HTTP 400)</td><td>التوكن غلط أو منتهي. انسخه تاني من حساب Whats360</td></tr>
+<tr><td>Recipient not registered (HTTP 500)</td><td>الرقم ملهوش حساب واتساب، أو مكتوب غلط. استخدم الصيغة الدولية، من غير + ومن غير صفر في الأول</td></tr>
+<tr><td>skipped: the number is not valid</td><td>زي اللي فوق. البلجن بيرفض يخمّن كود الدولة</td></tr>
+<tr><td>skipped: the order has no customer name yet</td><td>طبيعي في أول حدث من أحداث «إنشاء الطلب». الرسالة بتخرج من التاني</td></tr>
+<tr><td>skipped: this order status is not one of the six alerts</td><td>الطلب راح لحالة البلجن مش بيبعت عنها. الصف بيسمّي الحالة، فتشوف إيه اللي وصل</td></tr>
+<tr><td>skipped: already received a message</td><td>حماية التكرار (القسم ٨.١). مفيش مشكلة</td></tr>
+<tr><td>HookURL: HTTP 200 والصف بيقول failed</td><td>رد مستقبِلك مقالش إذا كانت رسالة خرجت. القسم ٦.٢ فيه الأشكال اللي بتتحسب. والرد اللي بعته مكتوب جنب الصف</td></tr>
+<tr><td>اختبار HookURL بيرفض العنوان</td><td>العنوان مش https عام، أو عنوان محلي أو خاص. استخدم العنوان العام بـ https بتاع المستقبِل</td></tr>
+<tr><td>مفيش أي صفوف خالص</td><td>اتأكد إن مفتاح اللحظة شغال، وإن بلجن الجسر مُمكَّن، وإن الطلب فعلاً غيّر حالته</td></tr>
+<tr><td>زر الـ AI مش موجود</td><td>AI drafts مقفولة. شغّلها من تبويب AI</td></tr>
+<tr><td>AI: no key is saved</td><td>ضيف مفتاح Gemini بتاعك في تبويب AI، وبعدها اضغط الزر تاني</td></tr>
+</table>
+
+<h2><span class="n">١٥.</span> ملاحظات أمان</h2>
+<ul>
+<li>توكن الـ API ومفتاح الـ AI عمرهم ما بيتكتبوا في اللوج. كل رد بيتسجل بيتنضف من التوكن وسر الـ HookURL ومفتاح الـ AI قبل تخزينه.</li>
+<li>في وضع HookURL الموقع مش بيحفظ لا توكن ولا جهاز: العنوان مربوط بجهاز واحد من ناحية الخدمة.</li>
+<li>الـ HookURL لازم يكون <code>https</code>. والاختبار بيرفض العناوين المحلية والخاصة والمحجوزة.</li>
+<li>شاشة اللوج للسوبر يوزر بس، ومينفعش تتعدّل.</li>
+</ul>
+
+<h2><span class="n">١٦.</span> الترخيص</h2>
+<p>رخصة GNU General Public License الإصدار 2 أو أحدث. شوف ملف <code>LICENSE.txt</code> جوه الحزمة.</p>
+<p>البلجن ده مش تابع لـ Meta ولا WhatsApp ولا J2Store ولا J2Commerce، ولا مدعوم منهم. J2Commerce وجوملا علامات تجارية لأصحابها.</p>
+</body></html>

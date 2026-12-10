@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Whats360 Order Alerts for J2Commerce - Guide</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font-family:'DejaVu Sans',sans-serif;font-size:10.5pt;line-height:1.6;margin:0;color:#111;direction:ltr;text-align:left}
+h1{font-size:20pt;border-bottom:3px solid #6b2fb5;padding-bottom:6px;margin-bottom:6px}
+h2{font-size:14.5pt;color:#4a1f80;margin-top:18px;margin-bottom:6px}
+h3{font-size:12pt;color:#333;margin-bottom:4px}
+p{margin:4px 0}
+p.v{margin:2px 0;line-height:1.6}
+p.v span{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#f3f0f8;padding:1px 6px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;font-size:9.5pt}
+code{background:#f3f0f8;padding:1px 5px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;direction:ltr;display:inline-block;font-size:9.5pt}
+pre{background:#f7f5fb;border:1px solid #e2dcf0;border-radius:4px;padding:8px 10px;font-family:'DejaVu Sans Mono',monospace;font-size:8.5pt;direction:ltr;text-align:left;white-space:pre-wrap;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:9.5pt}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.55}
+th{background:#efe9f8}
+ul,ol{margin:4px 0 4px 18px;padding:0}
+li{margin:2px 0}
+.note{background:#fbf6e6;border-left:4px solid #d4a017;padding:8px 10px;margin:8px 0}
+table thead{display:table-header-group}
+tr{page-break-inside:avoid}
+h2,h3{page-break-after:avoid}
+table th:first-child,table td:first-child{width:20%}
+</style></head><body>
+
+<h1>Whats360 Order Alerts for J2Commerce - User Guide</h1>
+<p>Version 1.0.1. A Joomla package that sends a WhatsApp message to the shop owner or team at each order moment in J2Commerce, and records every attempt on a log screen.</p>
+
+<h2>1. Requirements</h2>
+<table>
+<thead><tr><th>Item</th><th>Required</th></tr></thead>
+<tr><td>Joomla</td><td>6.x, tested on 6.2.2</td></tr>
+<tr><td>J2Commerce</td><td>6.x, tested on 6.7.0</td></tr>
+<tr><td>PHP</td><td>8.1 or later, tested on 8.4.28</td></tr>
+<tr><td>Whats360 account</td><td>An API token and a device (Direct API), or an Incoming webhook address (HookURL)</td></tr>
+<tr><td>Server</td><td>Outgoing HTTPS requests must be allowed. In HookURL mode the address must be https</td></tr>
+</table>
+
+<h2>2. What the package installs</h2>
+<p>One file, <code>pkg_whats360_j2c_alerts-1.0.1.zip</code>, installs three extensions:</p>
+<table>
+<thead><tr><th>Extension</th><th>Group / type</th><th>What it does</th></tr></thead>
+<tr><td>Whats360 Order Alerts - system</td><td>plugin, group <code>system</code></td><td>Holds the settings, builds the message, sends it, and writes the log</td></tr>
+<tr><td>Whats360 Order Alerts - bridge</td><td>plugin, group <code>j2commerce</code></td><td>Listens to the J2Commerce order events and passes them to the system plugin</td></tr>
+<tr><td>Whats360 Order Alerts</td><td>component <code>com_whats360j2c</code></td><td>The read-only log screen under Components</td></tr>
+</table>
+<div class="note">The bridge plugin must stay enabled. With it disabled the store still works, but nothing is sent and no row is written.</div>
+
+<h2>3. Install</h2>
+<ol>
+<li>In the Joomla administrator open <b>System &rarr; Install &rarr; Extensions</b> (or <b>System &rarr; Install &rarr; Upload Package File</b>).</li>
+<li>Upload <code>pkg_whats360_j2c_alerts-1.0.1.zip</code>. Joomla installs the three extensions above in one step.</li>
+<li>Open <b>System &rarr; Manage &rarr; Plugins</b>, filter for "Whats360", and open <b>Whats360 Order Alerts</b>.</li>
+<li>Fill in the settings (section 7), press <b>Send a test and show the answer</b> (section 13), then switch on the moments you want.</li>
+</ol>
+
+<h2>4. Update</h2>
+<p>The package carries an update feed, so Joomla offers new versions by itself:</p>
+<ol>
+<li>The feed address is <code>https://whats360-api.github.io/whats360-j2commerce-plugin/updates.xml</code> and it is registered at install time. Nothing has to be typed.</li>
+<li>When a new version is published, <b>System &rarr; Update &rarr; Extensions</b> lists it. Select it and press <b>Update</b>.</li>
+<li>To update by hand, install the newer package over the old one from <b>System &rarr; Install &rarr; Extensions</b>. Settings, templates and the log rows are kept.</li>
+</ol>
+<div class="note">The feed offers the package to Joomla 6 only. On Joomla 5 the update does not appear, and that is intended: this build is for Joomla 6.</div>
+
+<h2>5. The token and the device</h2>
+<p>In Direct API mode the site needs two values from your Whats360 account:</p>
+<table>
+<thead><tr><th>Setting</th><th>Where it comes from</th></tr></thead>
+<tr><td>API token</td><td>The account token, on the developers page of your Whats360 account (<code>https://whats360.live/user/developers</code>). It is a long string; copy it whole.</td></tr>
+<tr><td>Device</td><td>The identifier of the WhatsApp device (instance) connected to your account, as listed in your account's device list. It is the value the service calls <code>instance_id</code>.</td></tr>
+<tr><td>Recipients</td><td>The number(s) that receive the alerts, in international form with no plus sign and no leading zero, for example <code>201030741766</code>. Several numbers are separated by a comma.</td></tr>
+</table>
+<div class="note">The token is stored with the plugin settings and is never written to the log, to a page, or to any message. In the settings it is shown as a password box: leave it empty to keep the saved value, or clear the saved value with the button next to it.</div>
+
+<h2>6. Two ways to send: Direct API and HookURL</h2>
+<p>The setting <b>How messages leave this site</b> picks one of two transports. Both write the same log rows, so switching later does not lose history.</p>
+<table>
+<thead><tr><th></th><th>Direct API</th><th>HookURL</th></tr></thead>
+<tr><td>What it needs</td><td>API token + device</td><td>An Incoming webhook address you created in your Whats360 account, and optionally its secret</td></tr>
+<tr><td>What the site holds</td><td>The account token</td><td>Only the webhook address and its secret. No token, no device</td></tr>
+<tr><td>What is sent</td><td><code>GET /send-text</code> with <code>instance_id</code>, <code>jid</code> (the recipient, as <code>201030741766@s.whatsapp.net</code>) and <code>msg</code></td><td><code>POST</code> JSON body <code>{"phone":"+201030741766","message":"...","name":"..."}</code>, with the header <code>X-Hook-Secret</code> when a secret is set</td></tr>
+<tr><td>What the log records</td><td>The HTTP code, the service's <code>message</code> on success or its <code>error</code> text on failure</td><td>The HTTP code and your receiver's raw answer, shortened to 300 characters, with every secret removed</td></tr>
+<tr><td>When to pick it</td><td>The default. Nothing has to be created on the account beyond the token and the device</td><td>When you want the site to hold no token, or you already route messages through your own receiver</td></tr>
+</table>
+<p>In both modes the recipient is converted to a JID for the API, and to <code>+</code> plus digits for the webhook. A number that does not look like an international number is not sent: the row is written as <b>skipped</b> with the reason "the number is not valid".</p>
+
+<h3>6.1 The Direct API answer</h3>
+<p>The service answers with an envelope. A send counts as <b>sent</b> only when the answer carries <code>success: true</code>:</p>
+<pre>{"success": true, "message": "...", "response": {...}}   -> row status: sent
+{"success": false, "error": "..."}                        -> row status: failed</pre>
+<p>When the service sends no text of its own, the plugin writes what the HTTP code means (unauthorised, not found, service error, and so on). A network error is written as <b>failed</b> with the error text and HTTP code 0.</p>
+
+<h3>6.2 The HookURL answer, and what makes a 200 a success</h3>
+<p>Your receiver's answer is read in this order:</p>
+<ol>
+<li><b>Any code outside 200-299 is a failure</b>, whatever the body says. The row is <b>failed</b> and the first 300 characters of the answer are kept.</li>
+<li>Inside 200-299 the plugin looks for a status in <code>status</code>, <code>state</code> or <code>result</code>. These values mean success: <code>success</code>, <code>ok</code>, <code>accepted</code>, <code>sent</code>, <code>queued</code>, <code>processed</code>, <code>received</code>, <code>1</code>, <code>true</code>. These mean failure: <code>error</code>, <code>failed</code>, <code>failure</code>, <code>rejected</code>, <code>invalid</code>, <code>unauthorised</code>, <code>unauthorized</code>, <code>denied</code>, <code>0</code>, <code>false</code>.</li>
+<li>A 200 that carries an <code>extracted</code> object with at least one of <code>message_field</code>, <code>phone_field</code> or <code>name_field</code> also counts as success: that is the shape the service's own Incoming webhook returns after it has pulled the mapped fields out of the request.</li>
+<li>Anything else inside 200-299 is <b>not</b> guessed either way. The row is <b>failed</b> with the text "this plugin cannot tell whether a message was sent", the status if there was one, and the raw answer, so you can see exactly what your receiver returned.</li>
+</ol>
+<pre>{"status":"success","message":"queued"}                            -> sent
+{"status":"failed","message":"no such device"}                     -> failed
+{"extracted":{"phone_field":"+201030741766","message_field":"..."}} -> sent
+{"ok":true}                                                        -> sent
+{"anything":"else"}                                                -> failed, "cannot tell"</pre>
+<div class="note">A receiver that answers 200 with an empty body, a plain "OK" string, or an HTML page is logged as failed with the "cannot tell" reason. That is deliberate: the log never claims a message went out when the answer did not say so. The raw answer sits next to the row, so you can fix the receiver and test again.</div>
+
+<h2>7. Settings on the Plugin tab</h2>
+<table>
+<thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+<tr><td>How messages leave this site</td><td>Direct API or HookURL (section 6)</td></tr>
+<tr><td>Service address (advanced)</td><td>Leave it as it is. It exists for a test server</td></tr>
+<tr><td>API token / Device</td><td>Direct API mode only (section 5)</td></tr>
+<tr><td>HookURL / HookURL secret</td><td>HookURL mode only. The secret is sent as the <code>X-Hook-Secret</code> header. The address must start with <code>https://</code></td></tr>
+<tr><td>Recipients</td><td>Who receives the alerts, in international form. The test send goes to the first one</td></tr>
+<tr><td>Six switches</td><td>One per moment. All off except <b>Send when an order is created</b></td></tr>
+<tr><td>Message</td><td>The fallback message used when no per-language template exists (section 9)</td></tr>
+<tr><td>Last attempt</td><td>The last send or skip, read from the log, shown on the settings screen</td></tr>
+<tr><td>Send a test</td><td>Sends one message through the selected transport (section 13)</td></tr>
+</table>
+
+<h2>8. The six order moments, the unknown status, and skipped</h2>
+<table>
+<thead><tr><th>Moment</th><th>When it fires</th></tr></thead>
+<tr><td>Order created</td><td>When the order is placed at checkout. J2Commerce raises this event twice, once without the billing name and once with it; the message is sent from the second one, so the customer's name is in it</td></tr>
+<tr><td>Order confirmed</td><td>When the order moves to a status whose lifecycle type is <i>approved</i> or <i>complete</i></td></tr>
+<tr><td>Order shipped</td><td>Status type <i>shipped</i></td></tr>
+<tr><td>Order delivered</td><td>Status type <i>delivered</i></td></tr>
+<tr><td>Order cancelled</td><td>Status type <i>cancelled</i>, or a merchant-made status whose name contains "Cancel"</td></tr>
+<tr><td>Order refunded</td><td>A merchant-made status whose name contains "Refund". J2Commerce ships no refunded type, so this moment needs such a status to exist</td></tr>
+</table>
+<p>A status that is none of the six is not silent: the plugin writes one <b>skipped</b> row naming the order and the status (its name, or its number when it has no name), so a merchant who moved an order to a status they created can see that the event arrived. Nothing is sent for it.</p>
+<p>A row is also written as <b>skipped</b>, with the reason, when:</p>
+<ul>
+<li>the transport is not configured: the token, the device or the HookURL is empty;</li>
+<li>no recipient number is set;</li>
+<li>the number is not a valid international number;</li>
+<li>the rendered message is empty;</li>
+<li>the order has no customer name yet;</li>
+<li>the same order, the same moment and the same number already received a message (section 8.1).</li>
+</ul>
+<p>When a moment's switch is off, nothing is written at all: the plugin was never asked to send.</p>
+
+<h3>8.1 When one row per status per order is written</h3>
+<p>For one order, one moment and one recipient, the plugin writes the first row and, from then on, refuses to send again. The duplicate check counts a row as delivered when its status is <b>sent</b>, or when it is <b>failed</b> with an HTTP code between 200 and 299 - that is the HookURL case where the message may well have gone out. So:</p>
+<table>
+<thead><tr><th>First row</th><th>Second attempt for the same order, moment and number</th></tr></thead>
+<tr><td>sent</td><td>skipped: already received a message</td></tr>
+<tr><td>failed, HTTP 200-299 (HookURL, "cannot tell")</td><td>skipped: already received a message</td></tr>
+<tr><td>failed, HTTP 4xx/5xx, or a network error (code 0)</td><td>sent again: the previous attempt provably did not land</td></tr>
+<tr><td>skipped</td><td>tried again: nothing was delivered</td></tr>
+</table>
+<p>J2Commerce can raise more than one event for one moment - placing an order also stores the first status row, and an admin status change also triggers the notification event. The bridge remembers what it already raised inside one request, and the row check above covers the rest, so a single status change never sends twice.</p>
+
+<h2>9. Templates and languages</h2>
+<p>On the <b>Templates</b> tab you write one message per moment per language. The plugin picks the text in this order:</p>
+<ol>
+<li>the box for the order's language, for example <code>ar-EG</code>;</li>
+<li>the same language without its region, for example <code>ar</code>;</li>
+<li>the first box that is not empty;</li>
+<li>the single <b>Message</b> on the Plugin tab.</li>
+</ol>
+<p>An empty box therefore never sends an empty message. The <b>Languages</b> field on the same tab lists the languages you want boxes for, for example <code>ar-EG,en-GB</code>.</p>
+
+<h2>10. The nine placeholders</h2>
+<p>These nine work in every message box. Write them exactly as printed: braces, lower case.</p>
+<table>
+<thead><tr><th>Placeholder</th><th>What it puts in the message</th><th>Example</th></tr></thead>
+<tr><td><code>{customer_name}</code></td><td>The customer's name on the order</td><td>Mona Adel</td></tr>
+<tr><td><code>{order_number}</code></td><td>The order number the shop shows</td><td>1042</td></tr>
+<tr><td><code>{order_total}</code></td><td>The order total with two decimals and the currency code</td><td>1250.00 EGP</td></tr>
+<tr><td><code>{store_name}</code></td><td>The site name from the Joomla global configuration</td><td>My Shop</td></tr>
+<tr><td><code>{order_date}</code></td><td>The date of the order, with no weekday name</td><td>10 December 2026</td></tr>
+<tr><td><code>{order_url}</code></td><td>An absolute link to the order, with its token, that opens without signing in</td><td>https://shop.example.com/...order...token=...</td></tr>
+<tr><td><code>{items_count}</code></td><td>How many items the order has</td><td>3</td></tr>
+<tr><td><code>{payment_method}</code></td><td>The payment method used on the order</td><td>Cash on delivery</td></tr>
+<tr><td><code>{order_status}</code></td><td>The order status as the shop shows it</td><td>Shipped</td></tr>
+</table>
+<p>A placeholder with no value does not leave a hole: when the value is empty, the label in front of it is removed with it, so the customer never reads "Total: ." A placeholder the plugin does not know is removed from the text. Three aliases from the first build still work: <code>{site_name}</code>, <code>{order_currency}</code> and <code>{customer_phone}</code>.</p>
+
+<h2>11. The AI button</h2>
+<p>On the <b>AI</b> tab you can switch on <b>AI drafts</b>. A <b>Write a draft</b> button then appears under the message field:</p>
+<ul>
+<li>It writes a draft with Google Gemini, from the order situation, the tone and the language you pick, using <b>your own</b> Gemini API key from Google AI Studio.</li>
+<li>It puts the text into the message field and stops there. <b>It never sends a message and never saves the form.</b> You read the draft, change it, and save it yourself.</li>
+<li><b>Put back the text I had before</b> returns the box to what it held before the draft.</li>
+<li>The key is stored with the plugin settings, is never shown again after saving, and is sent only to Google, only when you press the button. Leave the box empty to keep the saved key.</li>
+<li><b>Longest message</b> caps the draft between 40 and 2000 characters; a longer draft is cut at the last full word.</li>
+</ul>
+
+<h2>12. The log</h2>
+<p><b>Components &rarr; Whats360 Order Alerts</b> lists every attempt newest first: the moment, the order, the recipient, the status, the HTTP code, the message text, the reason a send was skipped, and the service's raw answer with every secret removed. The screen opens for Super Users only, and it is read-only: no row can be edited or deleted from it.</p>
+<table>
+<thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+<tr><td>sent</td><td>The service (or your receiver) accepted the message and said so</td></tr>
+<tr><td>failed</td><td>The send was attempted and did not succeed. The HTTP code and the answer are next to it</td></tr>
+<tr><td>skipped</td><td>Nothing was sent, and the reason is written in the row: a missing setting, a bad number, an empty message, no customer name yet, a duplicate, or a status that is not one of the six moments</td></tr>
+</table>
+<div class="note">The log table is created at install and dropped at uninstall. Uninstalling the package therefore removes the history; export what you need first.</div>
+
+<h2>13. Run a test send</h2>
+<ol>
+<li>Fill the transport settings and at least one recipient, and save.</li>
+<li>Press <b>Send a test and show the answer</b>.</li>
+<li>One real message goes to the <b>first</b> recipient through the selected transport. In Direct API mode it reads "Test from Whats360 Order Alerts. If you can read this on WhatsApp, your setup works." In HookURL mode the same text goes to your receiver.</li>
+<li>The answer appears on the screen as it came, and the attempt is written to the log through the same path the order messages use.</li>
+</ol>
+<p>Nothing is saved by testing, and the test does not touch an order. In HookURL mode the test refuses a local, private or reserved address: only a public https address can be tested.</p>
+
+<h2>14. Common problems</h2>
+<table>
+<thead><tr><th>What you see</th><th>What it means, and the step</th></tr></thead>
+<tr><td>Invalid token (HTTP 400)</td><td>The token is wrong or expired. Copy it again from your Whats360 account</td></tr>
+<tr><td>Recipient not registered (HTTP 500)</td><td>The number has no WhatsApp account, or it is written wrong. Use the international form, no plus sign, no leading zero</td></tr>
+<tr><td>skipped: the number is not valid</td><td>Same as above. The plugin refuses to guess a country code</td></tr>
+<tr><td>skipped: the order has no customer name yet</td><td>Normal on the first of the two order-created events. The message goes out from the second one</td></tr>
+<tr><td>skipped: this order status is not one of the six alerts</td><td>The order moved to a status the plugin does not send for. The row names the status, so you can see which one arrived</td></tr>
+<tr><td>skipped: already received a message</td><td>Duplicate protection (section 8.1). Nothing is wrong</td></tr>
+<tr><td>HookURL: HTTP 200 but the row says failed</td><td>Your receiver's answer did not say whether a message went out. Section 6.2 lists the shapes that count. The answer it sent is written next to the row</td></tr>
+<tr><td>HookURL test refuses the address</td><td>The address is not public https, or it is a local or private address. Use the public https address of the receiver</td></tr>
+<tr><td>No rows at all</td><td>Check that the moment's switch is on, that the bridge plugin is enabled, and that the order actually changed status</td></tr>
+<tr><td>AI button missing</td><td>AI drafts are off. Turn them on in the AI tab</td></tr>
+<tr><td>AI: no key is saved</td><td>Add your own Gemini API key in the AI tab, then press the button again</td></tr>
+</table>
+
+<h2>15. Security notes</h2>
+<ul>
+<li>The API token and the AI key are never written to the log. Every log answer is cleaned of the token, the HookURL secret and the AI key before it is stored.</li>
+<li>In HookURL mode the site holds no token and no device: the address is bound to one device on the service side.</li>
+<li>The HookURL must be <code>https</code>. The test send refuses local, private and reserved addresses.</li>
+<li>The log screen is limited to Super Users and cannot be edited.</li>
+</ul>
+
+<h2>16. Licence</h2>
+<p>GNU General Public License version 2 or later. See <code>LICENSE.txt</code> inside the package.</p>
+<p>This plugin is not affiliated with, endorsed by, or sponsored by Meta, WhatsApp, J2Store or J2Commerce. J2Commerce and Joomla are trademarks of their respective owners.</p>
+</body></html>
