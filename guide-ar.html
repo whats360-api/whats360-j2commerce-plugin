@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <style>
-body{font-family:'Noto Sans Arabic',sans-serif;font-size:12pt;line-height:1.9;margin:2cm;color:#111}
-h1{font-size:22pt;border-bottom:3px solid #6b2fb5;padding-bottom:8px}
-h2{font-size:16pt;color:#4a1f80;margin-top:26px}
+@page{size:A4;margin:12mm}
+body{font-family:'Noto Sans Arabic',sans-serif;font-size:11pt;line-height:1.75;margin:0;color:#111;direction:rtl;text-align:right}
+p{text-align:right;direction:rtl}
+h1{font-size:20pt;border-bottom:3px solid #6b2fb5;padding-bottom:6px;margin-bottom:6px}
+h2{font-size:15pt;color:#4a1f80;margin-top:20px;margin-bottom:8px}
 h2 .n{display:inline-block;margin-left:8px}
 h3{font-size:13pt;color:#333}
 code{background:#f3f0f8;padding:1px 5px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;direction:ltr;display:inline-block}
 table{width:100%;border-collapse:collapse;margin:12px 0}
-th,td{border:1px solid #ccc;padding:9px;text-align:right;vertical-align:top;line-height:2.0}
+th,td{border:1px solid #ccc;padding:8px 10px;text-align:right;vertical-align:top;line-height:1.7}
 th{background:#efe9f8}
-.note{background:#fbf6e6;border-right:4px solid #d4a017;padding:10px;margin:12px 0}
+.note{background:#fbf6e6;border-right:4px solid #d4a017;padding:9px 11px;margin:10px 0}
 </style></head><body>
 
 <h1>دليل Whats360 لتنبيهات طلبات J2Commerce</h1>
@@ -27,7 +29,7 @@ th{background:#efe9f8}
 
 <h2><span class="n">٢.</span> التركيب</h2>
 <ol>
-<li>من لوحة جوملا: <b>النظام ← تثبيت ← الإضافات</b>، وارفع الملف <code>pkg_whats360_j2c_alerts-1.0.0.zip</code>.</li>
+<li>من لوحة جوملا: <b>النظام ← تثبيت ← الإضافات</b>، وارفع الملف <code>pkg_whats360_j2c_alerts-1.0.0.zip</code><span dir="rtl">.</span></li>
 <li>من <b>النظام ← الإدارة ← الإضافات</b> ابحث عن «Whats360» وافتح <b>Whats360 Order Alerts</b>.</li>
 <li>اختر طريقة الإرسال، واملأ التوكن واسم الجهاز (أو رابط الـwebhook)، وحدّد رقم المستلم، ثم اضغط <b>«Send a test and show the answer»</b>.</li>
 <li>شغّل اللحظات التي تريد أن يصلك عنها تنبيه.</li>
@@ -59,7 +61,7 @@ th{background:#efe9f8}
 </table>
 
 <h2><span class="n">٥.</span> المتغيّرات التسعة</h2>
-<p><code>{customer_name}</code> · <code>{order_number}</code> · <code>{order_total}</code> · <code>{store_name}</code> · <code>{order_date}</code> · <code>{order_url}</code> · <code>{items_count}</code> · <code>{payment_method}</code> · <code>{language}</code></p>
+<p dir="ltr" style="text-align:center"><code>{customer_name}</code> · <code>{order_number}</code> · <code>{order_total}</code> · <code>{store_name}</code> · <code>{order_date}</code> · <code>{order_url}</code> · <code>{items_count}</code> · <code>{payment_method}</code> · <code>{language}</code></p>
 <p>التاريخ يُكتب بصيغة «10 ديسمبر 2026» في العربية و«10 December 2026» في الإنجليزية، بلا اسم يوم وبلا تكرار لاسم الشهر. ورابط الطلب مطلق ويحمل توكن الطلب ويفتح بدون تسجيل دخول.</p>
 
 <h2><span class="n">٦.</span> اللوج</h2>
