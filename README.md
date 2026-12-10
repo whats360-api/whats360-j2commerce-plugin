@@ -38,7 +38,7 @@ The package installs three extensions: the settings/send/log plugin (system), th
 
 ## Placeholders
 
-`{customer_name}` `{order_number}` `{order_total}` `{store_name}` `{order_date}` `{order_url}` `{items_count}` `{payment_method}` `{language}`
+`{customer_name}` `{order_number}` `{order_total}` `{store_name}` `{order_date}` `{order_url}` `{items_count}` `{payment_method}` `{order_status}`
 
 ## The log
 
