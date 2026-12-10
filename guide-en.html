@@ -81,7 +81,7 @@ th{background:#efe9f8}
 <tr><th>Status</th><th>Meaning</th></tr>
 <tr><td>sent</td><td>The service accepted the message and returned a message id</td></tr>
 <tr><td>failed</td><td>The service refused: invalid token, unregistered number, or a network error. The reason is written</td></tr>
-<tr><td>skipped</td><td>Not sent for a reason: the moment is switched off, the order has no customer name, or it was already sent for the same order and number</td></tr>
+<tr><td>skipped</td><td>Not sent for a reason: the moment is switched off, the order has no customer name, it was already sent for the same order and number, or the order reached a status that is not one of the six moments. The row always names the status, or its number when the status has no name</td></tr>
 </table>
 
 <h2>7. The test button</h2>
@@ -94,6 +94,8 @@ th{background:#efe9f8}
 <tr><td>Recipient not registered (code 500)</td><td>The number is not on WhatsApp. Check it in international format</td></tr>
 <tr><td>skipped: no customer name</td><td>The order is raised twice, before and after the billing data, and the message is sent from the second one</td></tr>
 <tr><td>skipped: already sent</td><td>Duplicate protection: the same moment for the same order and the same number is not sent twice</td></tr>
+<tr><td>skipped: this order status is not one of the six alerts</td><td>The order moved to a status the plugin does not send for. The row names the status, so you can see which one arrived. A status whose name contains Refund or Cancel is matched by its name even when J2Commerce gives it no type</td></tr>
+<tr><td>Webhook mode: HTTP 200 but the row says failed</td><td>In webhook mode the plugin expects your receiver to answer with what it extracted and with the status. A receiver that answers 200 with anything else is logged as failed, and the answer it sent is written next to the row</td></tr>
 <tr><td>No rows at all</td><td>Check that the moment switch is on and that the store bridge plugin is enabled</td></tr>
 </table>
 
