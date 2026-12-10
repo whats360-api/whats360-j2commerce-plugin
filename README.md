@@ -28,7 +28,19 @@ A Joomla plugin that sends the shop owner a WhatsApp message on each order momen
 
 ## Screenshots
 
-Screenshots of the settings tab, the templates tab and the message log are not in this README yet. This line marks where they go, and it is removed when the pictures are taken from the plugin's own screens.
+Real screens of the plugin on a Joomla 6 test site (Joomla 6.2.2, J2Commerce 6.7.0) with the settings empty.
+
+![The Plugin tab: service address, transport, HookURL, API token and device](docs/screenshots/j2commerce-settings-tab.png)
+
+**The Plugin tab.** Service address, transport, HookURL, the device, and the API token box left empty with "A value is saved".
+
+![The Templates tab: languages and the order-created message with its Arabic preview](docs/screenshots/j2commerce-templates-tab.png)
+
+**The Templates tab.** Languages `ar-EG,en-GB`, the order-created message in Arabic, and the preview with a sample order.
+
+![The message log before any order has reached the plugin](docs/screenshots/j2commerce-message-log.png)
+
+**The message log.** The empty state: All 0, Sent 0, Failed 0, Skipped 0.
 
 ## Requirements
 
