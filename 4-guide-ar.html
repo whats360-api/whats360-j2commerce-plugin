@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+body{font-family:'Noto Sans Arabic',sans-serif;font-size:12pt;line-height:1.9;margin:2cm;color:#111}
+h1{font-size:22pt;border-bottom:3px solid #6b2fb5;padding-bottom:8px}
+h2{font-size:16pt;color:#4a1f80;margin-top:26px}
+h2 .n{display:inline-block;margin-left:8px}
+h3{font-size:13pt;color:#333}
+code{background:#f3f0f8;padding:1px 5px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;direction:ltr;display:inline-block}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ccc;padding:9px;text-align:right;vertical-align:top;line-height:2.0}
+th{background:#efe9f8}
+.note{background:#fbf6e6;border-right:4px solid #d4a017;padding:10px;margin:12px 0}
+</style></head><body>
+
+<h1>دليل Whats360 لتنبيهات طلبات J2Commerce</h1>
+<p>إصدار 1.0.0 — بلجن جوملا يرسل رسالة واتساب لصاحب المتجر عند كل لحظة في الطلب داخل J2Commerce.</p>
+
+<h2><span class="n">١.</span> المتطلبات</h2>
+<table>
+<tr><th>البند</th><th>المطلوب</th></tr>
+<tr><td>جوملا</td><td>الإصدار 6 (اتجرب على 6.2.2)</td></tr>
+<tr><td>J2Commerce</td><td>الإصدار 6 (اتجرب على 6.7.0)</td></tr>
+<tr><td>PHP</td><td>8.1 أو أحدث (اتجرب على 8.4.28)</td></tr>
+<tr><td>حساب الخدمة</td><td>توكن الحساب واسم الجهاز أو رابط الاستقبال</td></tr>
+</table>
+
+<h2><span class="n">٢.</span> التركيب</h2>
+<ol>
+<li>من لوحة جوملا: <b>النظام ← تثبيت ← الإضافات</b>، وارفع الملف <code>pkg_whats360_j2c_alerts-1.0.0.zip</code>.</li>
+<li>من <b>النظام ← الإدارة ← الإضافات</b> ابحث عن «Whats360» وافتح <b>Whats360 Order Alerts</b>.</li>
+<li>اختر طريقة الإرسال، واملأ التوكن واسم الجهاز (أو رابط الـwebhook)، وحدّد رقم المستلم، ثم اضغط <b>«Send a test and show the answer»</b>.</li>
+<li>شغّل اللحظات التي تريد أن يصلك عنها تنبيه.</li>
+</ol>
+<div class="note">الحزمة تركّب ثلاث إضافات: بلجن الإعدادات والإرسال واللوج (system)، وجسر J2Commerce (مجموعة j2commerce)، ومكوّن شاشة اللوج.</div>
+
+<h2><span class="n">٣.</span> لحظات الطلب الستة</h2>
+<table>
+<tr><th>اللحظة</th><th>متى تُرسل</th></tr>
+<tr><td>order created</td><td>عند إنشاء الطلب من صفحة الدفع</td></tr>
+<tr><td>order confirmed</td><td>عند انتقال الطلب إلى حالة تأكيد/اكتمال</td></tr>
+<tr><td>order shipped</td><td>عند وضع الطلب في حالة «تم الشحن»</td></tr>
+<tr><td>order delivered</td><td>عند وضع الطلب في حالة «تم التوصيل»</td></tr>
+<tr><td>order cancelled</td><td>عند إلغاء الطلب</td></tr>
+<tr><td>order refunded</td><td>عند وضع الطلب في حالة اسمها فيه «Refund»</td></tr>
+</table>
+<div class="note">J2Commerce لا تحتوي على حالة «مسترد» جاهزة. لتشغيل تنبيه الاسترداد أنشئ حالة طلب اسمها يحتوي كلمة «Refund»، وسيُرسل التنبيه عند الانتقال إليها.</div>
+
+<h2><span class="n">٤.</span> الإعدادات</h2>
+<table>
+<tr><th>الإعداد</th><th>المعنى</th></tr>
+<tr><td>طريقة الإرسال</td><td>الواجهة المباشرة بالتوكن والجهاز، أو رابط استقبال تملكه أنت</td></tr>
+<tr><td>التوكن والجهاز</td><td>من لوحة Whats360. التوكن لا يُكتب في اللوج ولا في أي صفحة.</td></tr>
+<tr><td>رابط الاستقبال</td><td>الرابط الخاص بك والسر الذي يتوقعه، في وضع الاستقبال فقط</td></tr>
+<tr><td>المستلمون</td><td>الأرقام التي تصلها التنبيهات بالصيغة الدولية</td></tr>
+<tr><td>المفاتيح</td><td>مفتاح لكل لحظة، وكل اللحظات مطفأة افتراضيًا ما عدا إنشاء الطلب</td></tr>
+<tr><td>القوالب</td><td>نص لكل لحظة لكل لغة، والصندوق الفاضي يرسل النص الافتراضي المرفق</td></tr>
+<tr><td>مفتاح الذكاء</td><td>اختياري، مفتاحك الخاص، يُستخدم فقط عند الضغط على زر الذكاء الاصطناعي</td></tr>
+</table>
+
+<h2><span class="n">٥.</span> المتغيّرات التسعة</h2>
+<p><code>{customer_name}</code> · <code>{order_number}</code> · <code>{order_total}</code> · <code>{store_name}</code> · <code>{order_date}</code> · <code>{order_url}</code> · <code>{items_count}</code> · <code>{payment_method}</code> · <code>{language}</code></p>
+<p>التاريخ يُكتب بصيغة «10 ديسمبر 2026» في العربية و«10 December 2026» في الإنجليزية، بلا اسم يوم وبلا تكرار لاسم الشهر. ورابط الطلب مطلق ويحمل توكن الطلب ويفتح بدون تسجيل دخول.</p>
+
+<h2><span class="n">٦.</span> اللوج</h2>
+<p>من <b>المكوّنات ← Whats360 Order Alerts</b> تظهر كل محاولة بالأحدث أولًا: اللحظة، الطلب، المستلم، الحالة (تم الإرسال / فشل / تخطي)، كود HTTP، نص الرسالة، سبب التخطي، ورد الخدمة كما جاء. الشاشة لا تُفتح لغير مدير عام (Super User).</p>
+<table>
+<tr><th>الحالة</th><th>المعنى</th></tr>
+<tr><td>تم الإرسال</td><td>الخدمة قبلت الرسالة وأعادت معرّف رسالة</td></tr>
+<tr><td>فشل</td><td>الخدمة رفضت: توكن غير صالح أو رقم غير مسجل أو خطأ شبكة، والسبب مكتوب</td></tr>
+<tr><td>تخطي</td><td>لم تُرسل لسبب: اللحظة مطفأة، أو الطلب بلا اسم، أو أُرسلت بالفعل لنفس الطلب والرقم</td></tr>
+</table>
+
+<h2><span class="n">٧.</span> زر الاختبار</h2>
+<p>بعد ملء الإعدادات اضغط زر الاختبار: يرسل رسالة واحدة حقيقية إلى أول مستلم، ويكتب صفًا في اللوج بنفس المسار الذي تمر به رسائل الطلبات، ويعرض رد الخدمة كما هو.</p>
+
+<h2><span class="n">٨.</span> المشاكل الشائعة</h2>
+<table>
+<tr><th>ما تراه</th><th>المعنى والخطوة</th></tr>
+<tr><td>توكن غير صالح (كود 400)</td><td>التوكن منتهي أو خطأ. انسخه من لوحة الخدمة من جديد</td></tr>
+<tr><td>المستلم غير مسجل (كود 500)</td><td>الرقم ليس على واتساب. راجع الرقم بصيغته الدولية</td></tr>
+<tr><td>تخطي: بلا اسم عميل</td><td>الطلب يُرفع مرتين: قبل بيانات الفاتورة وبعدها، والرسالة تُرسل من الثانية</td></tr>
+<tr><td>تخطي: أُرسلت بالفعل</td><td>حماية من التكرار: نفس اللحظة لنفس الطلب ونفس الرقم لا تُرسل مرتين</td></tr>
+<tr><td>لا صفوف إطلاقًا</td><td>تأكد أن مفتاح اللحظة مفتوح وأن جسر المتجر مُفعّل</td></tr>
+</table>
+
+<h2><span class="n">٩.</span> الترخيص</h2>
+<p>رخصة GNU General Public License الإصدار 2 أو أحدث. راجع ملف LICENSE داخل الحزمة.</p>
+<p>هذا البلجن غير مرتبط بـMeta أو WhatsApp ولا معتمد منها. J2Commerce وجوملا علامتان تجاريتان لأصحابهما.</p>
+</body></html>
