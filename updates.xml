@@ -5,7 +5,7 @@
     <description>WhatsApp order alerts for J2Commerce.</description>
     <element>pkg_whats360_j2c_alerts</element>
     <type>package</type>
-    <client>administrator</client>
+    <client>site</client>
     <version>1.0.1</version>
     <infourl title="Whats360 Order Alerts for J2Commerce">https://github.com/whats360-api/whats360-j2commerce-plugin</infourl>
     <downloads>
@@ -16,4 +16,3 @@
     <sha256>14e4693e132b8f6d0dd3303383be32b11e005dedc081c012ee26bea7234fa2c6</sha256>
   </update>
 </updates>
-
