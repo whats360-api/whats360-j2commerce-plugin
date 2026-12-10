@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Whats360 Order Alerts for J2Commerce - Guide</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font-family:'DejaVu Sans',sans-serif;font-size:11pt;line-height:1.65;margin:0;color:#111;direction:ltr;text-align:left}
+h1{font-size:20pt;border-bottom:3px solid #6b2fb5;padding-bottom:6px;margin-bottom:6px}
+h2{font-size:15pt;color:#4a1f80;margin-top:20px;margin-bottom:8px}
+h3{font-size:13pt;color:#333}
+p.v{text-align:left;margin:2px 0;line-height:1.6}
+p.v span{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#f3f0f8;padding:1px 6px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;font-size:10pt}
+code{background:#f3f0f8;padding:1px 5px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;direction:ltr;display:inline-block}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ccc;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+th{background:#efe9f8}
+.note{background:#fbf6e6;border-left:4px solid #d4a017;padding:9px 11px;margin:10px 0}
+</style></head><body>
+
+<h1>Whats360 Guide for J2Commerce Order Alerts</h1>
+<p>Version 1.0.0 - a Joomla plugin that sends a WhatsApp message to the store owner at every moment of an order inside J2Commerce.</p>
+
+<h2>1. Requirements</h2>
+<table>
+<tr><th>Item</th><th>Required</th></tr>
+<tr><td>Joomla</td><td>Version 6 (tested on 6.2.2)</td></tr>
+<tr><td>J2Commerce</td><td>Version 6 (tested on 6.7.0)</td></tr>
+<tr><td>PHP</td><td>8.1 or newer (tested on 8.4.28)</td></tr>
+<tr><td>Service account</td><td>The account token and device name, or the incoming webhook URL</td></tr>
+</table>
+
+<h2>2. Installation</h2>
+<ol>
+<li>In the Joomla administrator: <b>System &rarr; Install &rarr; Extensions</b>, then upload the file <span style="white-space:nowrap"><code>pkg_whats360_j2c_alerts-1.0.0.zip</code>.</span></li>
+<li>In <b>System &rarr; Manage &rarr; Plugins</b> search for "Whats360" and open <b>Whats360 Order Alerts</b>.</li>
+<li>Choose the sending method, fill the token and device name (or the webhook URL), set the recipient number, then press <b>Send a test and show the answer</b>.</li>
+<li>Switch on the moments you want to be alerted about.</li>
+</ol>
+<div class="note">The package installs three extensions: the settings, sending and log plugin (system), the J2Commerce bridge (j2commerce group), and the log screen component.</div>
+
+<h2>3. The six order moments</h2>
+<table>
+<tr><th>Moment</th><th>When it is sent</th></tr>
+<tr><td>order created</td><td>When the order is placed from the checkout page</td></tr>
+<tr><td>order confirmed</td><td>When the order moves to a confirmed or completed status</td></tr>
+<tr><td>order shipped</td><td>When the order is set to a shipped status</td></tr>
+<tr><td>order delivered</td><td>When the order is set to a delivered status</td></tr>
+<tr><td>order cancelled</td><td>When the order is cancelled</td></tr>
+<tr><td>order refunded</td><td>When the order is set to a status whose name contains "Refund"</td></tr>
+</table>
+<div class="note">J2Commerce has no ready-made "refunded" status. To use the refund alert, create an order status whose name contains the word "Refund", and the alert is sent when an order moves to it.</div>
+
+<h2>4. Settings</h2>
+<table>
+<tr><th>Setting</th><th>Meaning</th></tr>
+<tr><td>Sending method</td><td>The direct API with token and device, or an incoming webhook URL you own</td></tr>
+<tr><td>Token and device</td><td>From the Whats360 dashboard. The token is never written to the log or to any page.</td></tr>
+<tr><td>Webhook URL</td><td>Your own URL and the secret it expects, in webhook mode only</td></tr>
+<tr><td>Recipients</td><td>The numbers that receive the alerts, in international format</td></tr>
+<tr><td>Switches</td><td>One switch per moment. All moments are off by default except order created</td></tr>
+<tr><td>Templates</td><td>One text per moment per language. An empty box sends the default text that ships with the package</td></tr>
+<tr><td>AI key</td><td>Optional, your own key, used only when you press the AI button</td></tr>
+</table>
+
+<h2>5. The nine variables</h2>
+<div class="vars">
+<p class="v"><span dir="ltr">{customer_name}</span></p>
+<p class="v"><span dir="ltr">{order_number}</span></p>
+<p class="v"><span dir="ltr">{order_total}</span></p>
+<p class="v"><span dir="ltr">{store_name}</span></p>
+<p class="v"><span dir="ltr">{order_date}</span></p>
+<p class="v"><span dir="ltr">{order_url}</span></p>
+<p class="v"><span dir="ltr">{items_count}</span></p>
+<p class="v"><span dir="ltr">{payment_method}</span></p>
+<p class="v"><span dir="ltr">{order_status}</span></p>
+</div>
+<p>The date is written as "10 December 2026" in English and "10 &#1583;&#1610;&#1587;&#1605;&#1576;&#1585; 2026" in Arabic, with no weekday name and no repeated month name. The order link is absolute, carries the order token, and opens without signing in.</p>
+
+<h2>6. The log</h2>
+<p><b>Components &rarr; Whats360 Order Alerts</b> lists every attempt newest first: the moment, the order, the recipient, the status (sent, failed, skipped), the HTTP code, the message text, the reason a send was skipped, and the service reply as it came. The screen does not open for anyone who is not a Super User.</p>
+<table>
+<tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>sent</td><td>The service accepted the message and returned a message id</td></tr>
+<tr><td>failed</td><td>The service refused: invalid token, unregistered number, or a network error. The reason is written</td></tr>
+<tr><td>skipped</td><td>Not sent for a reason: the moment is switched off, the order has no customer name, or it was already sent for the same order and number</td></tr>
+</table>
+
+<h2>7. The test button</h2>
+<p>After filling the settings, press the test button: it sends one real message to the first recipient, writes a row in the log through the same path the order messages take, and shows the service reply as it came.</p>
+
+<h2>8. Common problems</h2>
+<table>
+<tr><th>What you see</th><th>Meaning and step</th></tr>
+<tr><td>Invalid token (code 400)</td><td>The token is expired or wrong. Copy it again from the service dashboard</td></tr>
+<tr><td>Recipient not registered (code 500)</td><td>The number is not on WhatsApp. Check it in international format</td></tr>
+<tr><td>skipped: no customer name</td><td>The order is raised twice, before and after the billing data, and the message is sent from the second one</td></tr>
+<tr><td>skipped: already sent</td><td>Duplicate protection: the same moment for the same order and the same number is not sent twice</td></tr>
+<tr><td>No rows at all</td><td>Check that the moment switch is on and that the store bridge plugin is enabled</td></tr>
+</table>
+
+<h2>9. License</h2>
+<p>GNU General Public License version 2 or later. See the LICENSE file inside the package.</p>
+<p>This plugin is not affiliated with or endorsed by Meta or WhatsApp. J2Commerce and Joomla are trademarks of their respective owners.</p>
+</body></html>
