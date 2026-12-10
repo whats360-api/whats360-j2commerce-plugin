@@ -8,6 +8,8 @@ h1{font-size:20pt;border-bottom:3px solid #6b2fb5;padding-bottom:6px;margin-bott
 h2{font-size:15pt;color:#4a1f80;margin-top:20px;margin-bottom:8px}
 h2 .n{display:inline-block;margin-left:8px}
 h3{font-size:13pt;color:#333}
+p.v{text-align:center;margin:2px 0;line-height:1.6}
+p.v span{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#f3f0f8;padding:1px 6px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;font-size:10pt}
 code{background:#f3f0f8;padding:1px 5px;border-radius:3px;font-family:'DejaVu Sans Mono',monospace;direction:ltr;display:inline-block}
 table{width:100%;border-collapse:collapse;margin:12px 0}
 th,td{border:1px solid #ccc;padding:8px 10px;text-align:right;vertical-align:top;line-height:1.7}
@@ -61,7 +63,17 @@ th{background:#efe9f8}
 </table>
 
 <h2><span class="n">٥.</span> المتغيّرات التسعة</h2>
-<p dir="ltr" style="text-align:center"><code>{customer_name}</code> · <code>{order_number}</code> · <code>{order_total}</code> · <code>{store_name}</code> · <code>{order_date}</code> · <code>{order_url}</code> · <code>{items_count}</code> · <code>{payment_method}</code> · <code>{order_status}</code></p>
+<div class="vars">
+<p class="v"><span dir="ltr">{customer_name}</span></p>
+<p class="v"><span dir="ltr">{order_number}</span></p>
+<p class="v"><span dir="ltr">{order_total}</span></p>
+<p class="v"><span dir="ltr">{store_name}</span></p>
+<p class="v"><span dir="ltr">{order_date}</span></p>
+<p class="v"><span dir="ltr">{order_url}</span></p>
+<p class="v"><span dir="ltr">{items_count}</span></p>
+<p class="v"><span dir="ltr">{payment_method}</span></p>
+<p class="v"><span dir="ltr">{order_status}</span></p>
+</div>
 <p>التاريخ يُكتب بصيغة «10 ديسمبر 2026» في العربية و«10 December 2026» في الإنجليزية، بلا اسم يوم وبلا تكرار لاسم الشهر. ورابط الطلب مطلق ويحمل توكن الطلب ويفتح بدون تسجيل دخول.</p>
 
 <h2><span class="n">٦.</span> اللوج</h2>
