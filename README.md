@@ -14,7 +14,7 @@ A Joomla plugin that sends the shop owner a WhatsApp message on each order momen
 - Product page: https://affiegy.com/whats360-plugins/joomla-j2commerce/
 - Website: https://whats360.live
 - Email: info@whats360.live
-- WhatsApp: +201030741766
+- WhatsApp: +201234567890
 - Support: https://whats360.live/user/tickets
 
 | Where to go | Address |
