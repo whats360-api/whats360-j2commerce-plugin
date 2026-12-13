@@ -25,6 +25,8 @@ A Joomla plugin that sends the shop owner a WhatsApp message on each order momen
 | Update feed (Joomla reads this itself) | https://whats360-api.github.io/whats360-j2commerce-plugin/updates.xml |
 | User guide, English (PDF) | https://github.com/whats360-api/whats360-j2commerce-plugin/blob/main/guide-en.pdf |
 | دليل الاستخدام بالعربي (PDF) | https://github.com/whats360-api/whats360-j2commerce-plugin/blob/main/guide-ar.pdf |
+| دليل الاستخدام بالعربي، نسخة نصية قابلة للتعديل | [docs/ar/GUIDE.md](docs/ar/GUIDE.md) |
+| JED listing text, English and العربية | [docs/LISTING.md](docs/LISTING.md) |
 
 ## Screenshots
 
