@@ -120,3 +120,8 @@ J2Commerce has no built-in "refunded" order status. The refunded alert fires whe
 GNU General Public License version 2 or later. See `LICENSE.txt`.
 
 This plugin is not affiliated with, endorsed by, or sponsored by Meta, WhatsApp, J2Store or J2Commerce. J2Commerce and Joomla are trademarks of their respective owners.
+
+## Contact / التواصل
+
+- Whats360 business WhatsApp: **+201030741766**
+- WhatsApp link: **https://wa.me/201030741766**
