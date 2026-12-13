@@ -70,7 +70,7 @@ table th:first-child,table td:first-child{width:20%}
 <thead><tr><th>Setting</th><th>Where it comes from</th></tr></thead>
 <tr><td>API token</td><td>The account token, on the developers page of your Whats360 account (<code>https://whats360.live/user/developers</code>). It is a long string; copy it whole.</td></tr>
 <tr><td>Device</td><td>The identifier of the WhatsApp device (instance) connected to your account, as listed in your account's device list. It is the value the service calls <code>instance_id</code>.</td></tr>
-<tr><td>Recipients</td><td>The number(s) that receive the alerts, in international form with no plus sign and no leading zero, for example <code>201030741766</code>. Several numbers are separated by a comma.</td></tr>
+<tr><td>Recipients</td><td>The number(s) that receive the alerts, in international form with no plus sign and no leading zero, for example <code>201234567890</code>. Several numbers are separated by a comma.</td></tr>
 </table>
 <div class="note">The token is stored with the plugin settings and is never written to the log, to a page, or to any message. In the settings it is shown as a password box: leave it empty to keep the saved value, or clear the saved value with the button next to it.</div>
 
@@ -80,7 +80,7 @@ table th:first-child,table td:first-child{width:20%}
 <thead><tr><th></th><th>Direct API</th><th>HookURL</th></tr></thead>
 <tr><td>What it needs</td><td>API token + device</td><td>An Incoming webhook address you created in your Whats360 account, and optionally its secret</td></tr>
 <tr><td>What the site holds</td><td>The account token</td><td>Only the webhook address and its secret. No token, no device</td></tr>
-<tr><td>What is sent</td><td><code>GET /send-text</code> with <code>instance_id</code>, <code>jid</code> (the recipient, as <code>201030741766@s.whatsapp.net</code>) and <code>msg</code></td><td><code>POST</code> JSON body <code>{"phone":"+201030741766","message":"...","name":"..."}</code>, with the header <code>X-Hook-Secret</code> when a secret is set</td></tr>
+<tr><td>What is sent</td><td><code>GET /send-text</code> with <code>instance_id</code>, <code>jid</code> (the recipient, as <code>201234567890@s.whatsapp.net</code>) and <code>msg</code></td><td><code>POST</code> JSON body <code>{"phone":"+201234567890","message":"...","name":"..."}</code>, with the header <code>X-Hook-Secret</code> when a secret is set</td></tr>
 <tr><td>What the log records</td><td>The HTTP code, the service's <code>message</code> on success or its <code>error</code> text on failure</td><td>The HTTP code and your receiver's raw answer, shortened to 300 characters, with every secret removed</td></tr>
 <tr><td>When to pick it</td><td>The default. Nothing has to be created on the account beyond the token and the device</td><td>When you want the site to hold no token, or you already route messages through your own receiver</td></tr>
 </table>
@@ -102,7 +102,7 @@ table th:first-child,table td:first-child{width:20%}
 </ol>
 <pre>{"status":"success","message":"queued"}                            -> sent
 {"status":"failed","message":"no such device"}                     -> failed
-{"extracted":{"phone_field":"+201030741766","message_field":"..."}} -> sent
+{"extracted":{"phone_field":"+201234567890","message_field":"..."}} -> sent
 {"ok":true}                                                        -> sent
 {"anything":"else"}                                                -> failed, "cannot tell"</pre>
 <div class="note">A receiver that answers 200 with an empty body, a plain "OK" string, or an HTML page is logged as failed with the "cannot tell" reason. That is deliberate: the log never claims a message went out when the answer did not say so. The raw answer sits next to the row, so you can fix the receiver and test again.</div>
