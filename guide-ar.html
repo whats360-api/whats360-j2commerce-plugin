@@ -72,7 +72,7 @@ table td,table th{unicode-bidi:plaintext}
 <thead><tr><th>الإعداد</th><th>منين بيجي</th></tr></thead>
 <tr><td>API token</td><td>توكن الحساب، من صفحة المطوّرين في حساب Whats360 (<code>https://whats360.live/user/developers</code>). نص طويل، انسخه كله.</td></tr>
 <tr><td>Device</td><td>مُعرّف جهاز الواتساب (instance) المربوط بحسابك، زي ما هو مذكور في قائمة الأجهزة عندك. هو نفس القيمة اللي الخدمة بتسميها <code>instance_id</code>.</td></tr>
-<tr><td>Recipients</td><td>الرقم أو الأرقام اللي بتستقبل التنبيهات، بالصيغة الدولية من غير علامة + ومن غير صفر في الأول، مثال <code>201234567890</code>. الأرقام المتعددة بتتفصل بفاصلة.</td></tr>
+<tr><td>Recipients</td><td>الرقم أو الأرقام اللي بتستقبل التنبيهات، بالصيغة الدولية من غير علامة + ومن غير صفر في الأول، مثال <code>201030741766</code>. الأرقام المتعددة بتتفصل بفاصلة.</td></tr>
 </table>
 <div class="note">التوكن بيتخزن مع إعدادات البلجن وعمره ما بيتكتب في اللوج ولا في أي صفحة ولا في أي رسالة. في الإعدادات بيظهر كخانة باسورد: سيبها فاضية لو عايز تسيب المحفوظ، أو امسحه بالزر اللي جنبها.</div>
 
@@ -82,7 +82,7 @@ table td,table th{unicode-bidi:plaintext}
 <thead><tr><th></th><th>Direct API</th><th>HookURL</th></tr></thead>
 <tr><td>محتاجة إيه</td><td>توكن + جهاز</td><td>عنوان Incoming webhook عملته في حساب Whats360، واختياري السر بتاعه</td></tr>
 <tr><td>الموقع بيحفظ إيه</td><td>توكن الحساب</td><td>عنوان الويب هوك وسره بس. لا توكن ولا جهاز</td></tr>
-<tr><td>بيتبعت إيه</td><td><code>GET /send-text</code> بـ <code>instance_id</code> و<code>jid</code> (المستلم، بشكل <code>201234567890@s.whatsapp.net</code>) و<code>msg</code></td><td><code>POST</code> بجسم JSON <code>{"phone":"+201234567890","message":"...","name":"..."}</code>، ومعه هيدر <code>X-Hook-Secret</code> لو في سر مضبوط</td></tr>
+<tr><td>بيتبعت إيه</td><td><code>GET /send-text</code> بـ <code>instance_id</code> و<code>jid</code> (المستلم، بشكل <code>201030741766@s.whatsapp.net</code>) و<code>msg</code></td><td><code>POST</code> بجسم JSON <code>{"phone":"+201030741766","message":"...","name":"..."}</code>، ومعه هيدر <code>X-Hook-Secret</code> لو في سر مضبوط</td></tr>
 <tr><td>اللوج بيسجّل إيه</td><td>كود HTTP، ورسالة الخدمة <code>message</code> عند النجاح أو نص <code>error</code> عند الفشل</td><td>كود HTTP، ورد المستقبِل زي ما جه، مختصر لـ 300 حرف، ومنزوع منه كل سر</td></tr>
 <tr><td>إمتى تختارها</td><td>الافتراضي. مش محتاج تعمل حاجة في الحساب غير التوكن والجهاز</td><td>لما تكون عايز الموقع ما يحفظش توكن، أو عندك مستقبِل خاص بيك بتمرر عليه الرسائل</td></tr>
 </table>
@@ -104,7 +104,7 @@ table td,table th{unicode-bidi:plaintext}
 </ol>
 <pre>{"status":"success","message":"queued"}                            -> sent
 {"status":"failed","message":"no such device"}                     -> failed
-{"extracted":{"phone_field":"+201234567890","message_field":"..."}} -> sent
+{"extracted":{"phone_field":"+201030741766","message_field":"..."}} -> sent
 {"ok":true}                                                        -> sent
 {"anything":"else"}                                                -> failed, "cannot tell"</pre>
 <div class="note">المستقبِل اللي بيرد 200 بجسم فاضي، أو بكلمة «OK» بس، أو بصفحة HTML، بيتسجل failed بسبب «مش قادر يحدد». وده مقصود: اللوج عمره ما يقول إن رسالة خرجت والرد مقالش كده. والرد الخام جنب الصف، فتصلّح المستقبِل وتجرّب تاني.</div>
