@@ -12,7 +12,7 @@
 - JED Checker 3.4.0 on this exact file: Language files green (one finding before the fix), and green on license tag, XML manifests, XML file references, JEXEC security, PHP compatibility, security issues, error_reporting(0), base64 and JAMSS. Still flagged, exactly as in the released 1.0.1: PHP headers missing GPL notice 33, Update Server Requirement 1, Joomla Framework deprecated and unsafe 3.
 - Not run on this build: install, order scenarios, store test, clean install and live receipt. The practical tests recorded in the table above belong to the released 1.0.1 build, not to this hash. The clean-install test was only partly possible then: the empty-database half was blocked by the single-database hosting account, and it is not claimed for either build.
 - Download: a separate asset on the existing v1.0.1 release, `pkg_whats360_j2c_alerts-1.0.1-langfix.zip`, https://github.com/whats360-api/whats360-j2commerce-plugin/releases/download/v1.0.1/pkg_whats360_j2c_alerts-1.0.1-langfix.zip . The original asset `pkg_whats360_j2c_alerts-1.0.1.zip` stays at 136,193 bytes, SHA-256 `14e4693e132b8f6d0dd3303383be32b11e005dedc081c012ee26bea7234fa2c6`; no tag was added and the update feed is unchanged.
-- JED: listing 18375 is pending review. This package is the language-only build prepared for that review; the version stays 1.0.1.
+- JED: listing 18375 is pending review, last updated 12 December 2026, carrying version 1.0.1, read from the JED account on 13 December 2026. This package is the language-only build prepared for that review; the version stays 1.0.1.
 
 ## Feed line for 1.0.1
 
